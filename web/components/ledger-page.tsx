@@ -230,7 +230,7 @@ function PriceRows({ status, orderHash, nowMs }: { status: AgentStatus; orderHas
           </li>
         ) : (
           <>
-            {latest.map((q) => <PriceRow key={`${q.inferenceId}-${q.expiry}`} q={q} nowMs={nowMs} />)}
+            {latest.map((q) => <PriceRow key={`${q.inferenceId}-${q.expiry}-${q.tokenIn}`} q={q} nowMs={nowMs} />)}
             {earlier.length > 0 ? (
               <li>
                 <details className="group">
@@ -238,7 +238,7 @@ function PriceRows({ status, orderHash, nowMs }: { status: AgentStatus; orderHas
                     <span className="num text-ink">{earlier.length}</span> earlier prices, each replaced by a newer one <span className="text-muted group-open:hidden">(show)</span>
                   </summary>
                   <ul className="divide-y divide-rule border-t border-rule">
-                    {earlier.map((q) => <PriceRow key={`${q.inferenceId}-${q.expiry}`} q={q} nowMs={nowMs} superseded />)}
+                    {earlier.map((q) => <PriceRow key={`${q.inferenceId}-${q.expiry}-${q.tokenIn}`} q={q} nowMs={nowMs} superseded />)}
                   </ul>
                 </details>
               </li>
